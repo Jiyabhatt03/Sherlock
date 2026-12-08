@@ -1,0 +1,396 @@
+.landing-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at top,
+            #18363b,
+            #091214 55%,
+            #040708);
+
+}
+
+.landing-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        repeating-linear-gradient(90deg,
+
+            transparent,
+
+            transparent 80px,
+
+            rgba(0, 255, 170, .03) 81px);
+
+    opacity: .45;
+
+}
+
+.landing-card {
+
+    width: 720px;
+
+    max-width: 90%;
+
+    background:
+
+        rgba(12, 20, 24, .92);
+
+    border:
+
+        1px solid rgba(0, 255, 170, .15);
+
+    border-radius: 26px;
+
+    padding: 55px;
+
+    text-align: center;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+
+        0 0 45px rgba(0, 255, 170, .08);
+
+    position: relative;
+
+    z-index: 2;
+
+}
+
+.landing-logo {
+
+    width: 95px;
+
+    height: 95px;
+
+    margin: auto;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    background: rgba(0, 255, 170, .08);
+
+    color: #62ffe2;
+
+    font-size: 46px;
+
+    margin-bottom: 28px;
+
+}
+
+.landing-title {
+
+    color: white;
+
+    font-size: 58px;
+
+    letter-spacing: 10px;
+
+    margin-bottom: 12px;
+
+}
+
+.landing-tagline {
+
+    color: #69ffe3;
+
+    font-size: 18px;
+
+    margin-bottom: 28px;
+
+}
+
+.landing-desc {
+
+    color: #98b0ae;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+
+    margin-bottom: 40px;
+
+}
+
+.landing-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 18px;
+
+    margin-bottom: 40px;
+
+}
+
+.guest-btn,
+.detective-btn {
+
+    border: none;
+
+    padding: 15px 26px;
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    transition: .3s;
+
+}
+
+.guest-btn {
+
+    background: #19f3c5;
+
+    color: #081212;
+
+}
+
+.guest-btn:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 0 30px rgba(0, 255, 170, .25);
+
+}
+
+.detective-btn {
+
+    background: transparent;
+
+    color: white;
+
+    border: 1px solid rgba(255, 255, 255, .18);
+
+}
+
+.detective-btn:hover {
+
+    border-color: #19f3c5;
+
+    color: #6dffe5;
+
+}
+
+.landing-features {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 35px;
+
+    color: #7efee4;
+
+}
+
+.landing-features div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 14px;
+
+}
+
+.landing-features i {
+
+    font-size: 28px;
+
+}
+
+.landing-quote {
+
+    color: #7b8f92;
+
+    font-style: italic;
+
+    line-height: 1.7;
+
+    border-top: 1px solid rgba(255, 255, 255, .08);
+
+    padding-top: 22px;
+
+}
+
+.login-overlay {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .75);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 999;
+
+    backdrop-filter: blur(8px);
+
+}
+
+.login-box {
+
+    width: 420px;
+
+    background: #081214;
+
+    padding: 35px;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(0, 255, 170, .18);
+
+    position: relative;
+
+    box-shadow: 0 0 35px rgba(0, 255, 170, .08);
+
+    animation: pop .35s;
+
+}
+
+@keyframes pop {
+
+    from {
+
+        opacity: 0;
+
+        transform: scale(.9);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: scale(1);
+
+    }
+
+}
+
+.login-box h2 {
+
+    color: white;
+
+    margin-bottom: 28px;
+
+    text-align: center;
+
+}
+
+.login-box input {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin-bottom: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #132124;
+
+    color: white;
+
+    outline: none;
+
+}
+
+.login-box button {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #19f3c5;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    margin-top: 8px;
+
+}
+
+.login-box p {
+
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #8fa7a4;
+
+}
+
+.login-box span {
+
+    color: #63ffe2;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+}
+
+.close-login {
+
+    position: absolute;
+
+    right: 15px;
+
+    top: 15px;
+
+    width: 38px !important;
+
+    height: 38px;
+
+    padding: 0 !important;
+
+    border-radius: 50% !important;
+
+    background: #132124 !important;
+
+    color: white;
+
+}

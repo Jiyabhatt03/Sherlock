@@ -1,79 +1,145 @@
 
-# Sherlock
-
-An AI-powered cybercrime analysis platform designed to help identify suspicious messages and assess potential digital threats.
-
-## About the Project
-
-Sherlock is a web-based application focused on cybercrime awareness and suspicious message analysis. It uses AI/API-based analysis to identify potentially harmful or spam-related content and communicate associated risk levels.
-
-The project combines a React frontend with a Python backend.
-
 ## Features
 
-- **Message Analysis:** Analyze submitted messages for suspicious or spam-related content.
-- **Risk Assessment:** Identify potential risk levels associated with analyzed content.
-- **AI Integration:** Uses an external API for message analysis.
-- **Interactive Interface:** Web-based interface for interacting with Sherlock.
-- **Evidence Analysis:** Interface for working with evidence-related features.
+### 1. Analyze Evidence
+- Submit text for AI-powered evidence analysis.
+- Receive structured analysis results.
+
+### 2. Consult Sherlock
+- Interact with the AI assistant.
+- Save consultation conversations.
+- Retrieve previous chat history.
+- Delete saved conversations.
+
+### 3. Sherlock Scan
+- Upload files for AI-powered analysis.
+- Guest scanning without an account.
+- Logged-in scanning with case and evidence records.
+- Generate risk assessments and investigation results.
+
+### 4. User Accounts
+- User registration.
+- Login functionality.
+- Email-based account lookup.
+
+### 5. Report History
+- Save scan reports.
+- Retrieve previous reports associated with a user.
+
+## API Endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/analyze` | Analyze submitted text |
+| POST | `/consult` | AI consultation |
+| POST | `/scan` | Guest file scanning |
+| POST | `/scan/{user_id}` | Logged-in file scanning |
+| GET | `/history/{user_id}` | Retrieve reports |
+| POST | `/signup` | Register user |
+| POST | `/login` | User login |
+| POST | `/consult/save` | Save consultation |
+| GET | `/consult/history/{user_id}` | Retrieve chat history |
+| DELETE | `/consult/delete/{chat_id}` | Delete a chat |
 
 ## Tech Stack
 
-### Frontend
-- React.js
+**Frontend**
+- React 19
+- Vite
 - JavaScript
-- HTML5
-- CSS3
+- CSS
+- Font Awesome
 
-### Backend
+**Backend**
 - Python
-- External API integration
+- FastAPI
+- Uvicorn
+- Google GenAI SDK
+- Python Multipart
+- Pillow
 
-### Database
-- Database implementation (details to be documented)
+**Database**
+- SQLite (based on the project's database implementation)
 
-## Project Structure
+**Other Libraries**
+- jsPDF
+- React PDF Renderer
+- html2canvas
+- python-dotenv
 
-```text
-sherlock_core/
-│
-├── backend/
-│   ├── ai.py
-│   ├── database.py
-│   ├── main.py
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── features/
-│   │   ├── App.jsx
-│   │   └── App.css
-│   ├── package.json
-│   └── index.html
-│
-├── .gitignore
-└── README.md
+## Installation and Setup
+
+### Prerequisites
+- Python 3
+- Node.js and npm
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Jiyabhatt03/Sherlock.git
+cd Sherlock
 ```
 
-## Installation
+### 2. Backend Setup
 
-Installation instructions and environment configuration will be added after verifying the backend and frontend dependencies.
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment on Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a `.env` file using `.env.example` and add your own Gemini API credentials.
+
+Start the backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+Backend API: http://127.0.0.1:8000
+
+API documentation: http://127.0.0.1:8000/docs
+
+### 3. Frontend Setup
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: http://localhost:5173
 
 ## Environment Variables
 
-Sherlock requires environment configuration for external API integration.
+The backend requires the following variables:
 
-Create a `.env` file inside the backend directory and add the required variables.
+```env
+GEMINI_API_KEY=your_first_api_key
+GEMINI_API_KEY_2=your_second_api_key
+```
 
-**Never upload API keys, passwords, or secret credentials to GitHub.**
+Never commit actual API credentials to version control.
 
 ## Project Status
 
-Developed as a cybercrime-related web application project.
+Developed as an AI-powered cybercrime analysis web application.
 
 ## Author
 
 **Jiya Bhatt**
 
-GitHub: [@Jiyabhatt03](https://github.com/Jiyabhatt03)
+GitHub: [Jiyabhatt03](https://github.com/Jiyabhatt03)
